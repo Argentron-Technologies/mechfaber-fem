@@ -1,7 +1,7 @@
 [package]
 name = "mechfaber-femx"
 description = "MechFaber's finite element engine: stress, displacement, frequencies, buckling and heat of solid parts"
-version = "0.26.0"
+version = "0.27.0"
 edition = "2024"
 license = "AGPL-3.0-only"
 publish = false

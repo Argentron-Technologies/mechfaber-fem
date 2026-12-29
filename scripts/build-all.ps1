@@ -76,6 +76,7 @@ try {
     foreach ($f in $natives['osx-arm64']) { scp -q -o BatchMode=yes "${Mac}:femx-build/FEM/dist/native/osx-arm64/$f" "dist/native/osx-arm64/$f" }
 
     Write-Host '== package' -ForegroundColor Cyan
+    python scripts/licenses.py dist/THIRD-PARTY-LICENSES.txt
     New-Item -ItemType Directory -Force $Feed | Out-Null
     dotnet pack Bindings/DotNet/Femx/Femx.NET -c Release "-p:Version=$version-$Suffix" -o $Feed
 

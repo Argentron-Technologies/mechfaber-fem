@@ -27,7 +27,7 @@ pwsh scripts/build-all.ps1 -Suffix local.2 -Feed C:\packages
 
 | Option | Default | |
 |---|---|---|
-| `-Suffix` | `local.1` | the end of the package's version: `0.26.0-local.2`. The rest is femx's own version |
+| `-Suffix` | `local.1` | the end of the package's version: `0.27.0-local.1`. The rest is femx's own version |
 | `-Feed` | `dist/packages` | the folder the package goes to |
 | `-Mac` | `mac` | the Mac's ssh name |
 | `-Distro` | `Ubuntu-22.04` | the WSL system Linux is built in |
@@ -50,7 +50,7 @@ Change the version in all of these; the build stops if `Cargo.lock` does not agr
 
 - `femx/Cargo.toml` (then `cargo build` once, which updates `Cargo.lock`)
 - `Bindings/DotNet/Femx/Femx.NET/Femx.NET.csproj`
-- `Bindings/DotNet/Femx/README.md`: what is new, and the version in its examples
+- `Bindings/DotNet/Femx/README.md`: what is new, where it says so
 
 ## What each system needs
 
