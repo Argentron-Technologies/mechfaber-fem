@@ -1,0 +1,45 @@
+mechfaber-femx: MechFaber's finite element engine
+Copyright (c) 2026-27 Argentron Technologies Private Limited,
+to the extent copyright applies.
+
+LICENCE
+mechfaber-femx is licensed under the GNU Affero General Public License, version
+3 only (AGPL-3.0-only). The complete text is in the file LICENSE. This covers
+femx/ (except femx/src/join/), femx-rt/, bench/, Bindings/, scripts/ and
+validation/.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+COMMERCIAL LICENCE
+Argentron's own code may also be used under a written commercial licence
+agreement with Argentron Technologies Private Limited.
+Contact: https://mechfaber.com/contact
+
+NAME AND LOGO
+The MechFaber name and logo are the property of Argentron Technologies Private
+Limited. The licences above cover the code. They grant no right to use the name
+or the logo, except to use the name as needed to say truthfully where the code
+comes from.
+
+DEVELOPMENT
+MechFaber's own source code was generated with AI tools under the direction of
+Argentron Technologies Private Limited, which claims copyright in it to the
+extent the law allows.
+
+FIELDCRAFT
+crates/ is a copy of crates from FieldCraft, some with changes, and
+femx/src/join/ is adapted from it:
+
+    FieldCraft, https://github.com/tangency-labs/fieldcraft
+    Copyright (c) 2026 FieldCraft contributors.
+    Licensed under the MIT License or the Apache License, Version 2.0, at your
+    option (crates/LICENSE-MIT, crates/LICENSE-APACHE; notice: crates/NOTICE).
+
+Those files stay under FieldCraft's licence. They are not covered by the terms
+above, and Argentron claims no ownership of FieldCraft's work. ATTRIBUTION.md
+lists the files and every change.
+
+OTHER COMPONENTS
+The crates named in Cargo.lock keep their own copyright holders and licences.

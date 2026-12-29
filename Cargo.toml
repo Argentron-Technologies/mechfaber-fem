@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "bench", "femx"]
+
+[workspace.package]
+version = "0.10.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"   # FieldCraft's crates; femx and bench say their own
+rust-version = "1.95"
+
+[workspace.dependencies]
+fieldcraft-model = { path = "crates/model" }
+fieldcraft-parallel = { path = "crates/parallel" }
+fieldcraft-mesh = { path = "crates/mesh" }
+fieldcraft-fem = { path = "crates/fem" }
+fieldcraft-solver = { path = "crates/solver" }
+fieldcraft-fcm = { path = "crates/fcm" }
+# No geometry kernel is linked: the host (MechFaber, on the solidcore kernel)
+# tessellates the solid and writes the FEA surface file mechfaber-femx reads.
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "raw_value"] }
+num-complex = "0.4"
+libm = "0.2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+neg_cmp_op_on_partial_ord = "allow"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+debug = "line-tables-only"

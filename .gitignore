@@ -1,0 +1,21 @@
+# build output
+/target/
+*.dll
+*.so
+*.dylib
+*.pdb
+
+# IDE and local tool data
+.idea/
+/.claude/
+.DS_Store
+
+# release builds gathered for the .NET package
+/dist/
+
+# .NET build output
+bin/
+obj/
+TestResults/
+/validation/out/
+__pycache__/

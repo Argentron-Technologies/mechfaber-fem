@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Femx.NET/Femx.NET.csproj" />
+  <Project Path="Femx.NET.Tests/Femx.NET.Tests.csproj" />
+</Solution>

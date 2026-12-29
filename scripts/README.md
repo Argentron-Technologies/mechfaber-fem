@@ -1,0 +1,71 @@
+# Building femx
+
+| Script | Run it on | What it does |
+|---|---|---|
+| `build.ps1` | Windows | builds and tests femx for Windows |
+| `build.sh` | a Mac (Apple silicon) or Linux (x64) | builds and tests femx for that system |
+| `build-all.ps1` | Windows | does all three, then makes the one Femx.NET package |
+
+Run them from the repository's root. Each builds the engine (`mechfaber-femx`)
+and puts it in `dist/native/<platform>/`, which is not in git.
+
+## One platform
+
+```powershell
+pwsh scripts/build.ps1              # Windows; -NoTest leaves the tests out
+```
+
+```sh
+bash scripts/build.sh               # Mac or Linux; --no-test leaves the tests out, --out <folder> puts the result elsewhere
+```
+
+## A release: all three and the package
+
+```powershell
+pwsh scripts/build-all.ps1 -Suffix local.2 -Feed C:\packages
+```
+
+| Option | Default | |
+|---|---|---|
+| `-Suffix` | `local.1` | the end of the package's version: `0.26.0-local.2`. The rest is femx's own version |
+| `-Feed` | `dist/packages` | the folder the package goes to |
+| `-Mac` | `mac` | the Mac's ssh name |
+| `-Distro` | `Ubuntu-22.04` | the WSL system Linux is built in |
+| `-NoTest` | | leaves the tests out: for a trial, not for a release |
+
+What happens, in order:
+
+1. It checks that the package does not exist yet and that the Mac and WSL answer.
+2. It sends this folder's source, uncommitted changes included, to the Mac. The Mac builds while Windows does.
+3. Windows builds and tests; then Linux, since both use this PC.
+4. It packs, and checks that the package carries exactly the programs just built and that each says the right version.
+
+The tests take most of the time.
+
+It stops at the first thing that fails and makes no package then. An existing package is never overwritten.
+
+## Before a new version
+
+Change the version in all of these; the build stops if `Cargo.lock` does not agree:
+
+- `femx/Cargo.toml` (then `cargo build` once, which updates `Cargo.lock`)
+- `Bindings/DotNet/Femx/Femx.NET/Femx.NET.csproj`
+- `Bindings/DotNet/Femx/README.md`: what is new, and the version in its examples
+
+## What each system needs
+
+- Rust through `rustup` (`rust-toolchain.toml` picks the version) and the .NET SDK the projects target (.NET 11).
+- Windows: PowerShell 7.4 or later, the Visual Studio C++ build tools, and for `build-all.ps1` git, WSL and ssh.
+- The Mac: an ssh key that signs in without a password, and Xcode's command line tools.
+- Linux: `build-essential`. Build on Ubuntu 22.04 (glibc 2.35): what is built on a later system does not run on it.
+
+## When it goes wrong
+
+| What you see | What to do |
+|---|---|
+| `... exists already: give another -Suffix` | use the next number: `-Suffix local.3` |
+| `ssh.exe ended with non-zero exit code: 255` | the Mac is off or asleep, or its ssh name is wrong: try `ssh mac` |
+| `the Mac build failed` | read `dist/mac.log` and `dist/mac.err.log` |
+| `Cargo.lock needs to be updated but --locked was passed` | run `cargo build` once and commit `Cargo.lock` |
+| a file cannot be written in `target/release` | a program is still running femx from there: close it |
+| the Mac or Linux builds a source file that was deleted here | delete it in `~/femx-build/FEM` there: only new and changed files are sent |

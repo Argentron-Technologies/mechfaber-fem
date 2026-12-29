@@ -1,0 +1,14 @@
+[package]
+name = "fc-bench"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+fieldcraft-model = { workspace = true }
+fieldcraft-mesh = { workspace = true }
+fieldcraft-solver = { workspace = true }
+fieldcraft-parallel = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

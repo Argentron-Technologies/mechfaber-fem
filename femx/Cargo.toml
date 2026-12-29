@@ -1,0 +1,35 @@
+[package]
+name = "mechfaber-femx"
+description = "MechFaber's finite element engine: stress, displacement, frequencies, buckling and heat of solid parts"
+version = "0.26.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+name = "mechfaber_femx"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mechfaber-femx"
+path = "src/main.rs"
+
+[dependencies]
+# The tetrahedral mesher (and its small model/parallel crates). NOT the geometry kernel: the host
+# (MechFaber, on the solidcore kernel) tessellates the solid and hands over an FEA surface file.
+fieldcraft-mesh = { workspace = true }
+fieldcraft-model = { workspace = true }
+fieldcraft-parallel = { workspace = true }
+# where bonded bodies touch (fcm::touching); fcm needs only the mesh/fem/solver crates, no kernel
+fieldcraft-fcm = { workspace = true }
+# large deflection: FieldCraft's nonlinear static solver, used as it is (femx/src/largedef.rs)
+fieldcraft-solver = { workspace = true }
+serde_json = { workspace = true }
+# the same faer mechfaber-fem uses (native/faer_bridge), pure Rust
+faer = "=0.24.4"
+rayon = "1.12"
+mimalloc = { version = "0.1", default-features = false }
+# the iterative solve on the GPU where there is one (Metal, Vulkan, DX12), the same wgpu FieldCraft uses
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl", "metal", "vulkan", "dx12"] }
+pollster = "1.0"
+bytemuck = "1"

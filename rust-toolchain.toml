@@ -1,0 +1,4 @@
+[toolchain]
+channel = "1.99.1"   # the toolchain FieldCraft pins
+components = ["rustfmt", "clippy"]
+profile = "minimal"
