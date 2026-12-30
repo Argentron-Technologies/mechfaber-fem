@@ -1,6 +1,6 @@
 # Validation benchmarks
 
-Engine: `mechfaber-fem 0.26.0`. Made by `validation/run.py`; every figure below is from that run.
+Engine: `mechfaber-fem 0.28.0`. Made by `validation/run.py`; every figure below is from that run.
 
 Each case is solved at three element sizes. The error is against the published or closed-form target;
 a case passes when its finest mesh is within the acceptance threshold. Units: mm, N, MPa.
@@ -21,9 +21,9 @@ a case passes when its finest mesh is within the acceptance threshold. Units: mm
 
 ## Meshes and sources
 
-- **LE1 elliptic membrane** (6.2 s). NAFEMS, The Standard NAFEMS Benchmarks, LE1. 400 mm: 12144 elements, 200 mm: 12875 elements, 100 mm: 16199 elements.
-- **LE10 thick plate** (2.5 s). NAFEMS, The Standard NAFEMS Benchmarks, LE10. 400 mm: 2852 elements, 250 mm: 3685 elements, 150 mm: 8263 elements.
-- **Plate with a hole, Kt** (9.5 s). Peterson's Stress Concentration Factors, chart 4.1 (Howland): Ktn = 3 - 3.14 d/W + 3.667 (d/W)^2 - 1.527 (d/W)^3. 4 mm: 26539 elements, 2 mm: 34655 elements, 1 mm: 74283 elements.
-- **Notched flat bar, Kt** (9.2 s). Peterson's Stress Concentration Factors, chart 2.3: Ktn = 3.065 - 3.472 q + 1.009 q^2 + 0.405 q^3, q = 2r/D. 4 mm: 28269 elements, 2 mm: 35769 elements, 1 mm: 75713 elements.
-- **Thick cylinder under pressure** (6.5 s). Lame's solution, plane strain (Timoshenko & Goodier, Theory of Elasticity, art. 28). 10 mm: 3902 elements, 5 mm: 9991 elements, 2.5 mm: 52627 elements.
-- **Bar heated 50 K** (5.6 s). Free thermal expansion and its restraint (Timoshenko & Goodier, Theory of Elasticity, ch. 14). 10 mm: 5836 elements, 5 mm: 10727 elements, 2.5 mm: 23493 elements.
+- **LE1 elliptic membrane** (7.6 s). NAFEMS, The Standard NAFEMS Benchmarks, LE1. 400 mm: 12144 elements, 200 mm: 12875 elements, 100 mm: 16199 elements.
+- **LE10 thick plate** (3.3 s). NAFEMS, The Standard NAFEMS Benchmarks, LE10. 400 mm: 2852 elements, 250 mm: 3685 elements, 150 mm: 8263 elements.
+- **Plate with a hole, Kt** (13.0 s). Peterson's Stress Concentration Factors, chart 4.1 (Howland): Ktn = 3 - 3.14 d/W + 3.667 (d/W)^2 - 1.527 (d/W)^3. 4 mm: 26539 elements, 2 mm: 34655 elements, 1 mm: 74283 elements.
+- **Notched flat bar, Kt** (12.9 s). Peterson's Stress Concentration Factors, chart 2.3: Ktn = 3.065 - 3.472 q + 1.009 q^2 + 0.405 q^3, q = 2r/D. 4 mm: 28269 elements, 2 mm: 35769 elements, 1 mm: 75713 elements.
+- **Thick cylinder under pressure** (9.3 s). Lame's solution, plane strain (Timoshenko & Goodier, Theory of Elasticity, art. 28). 10 mm: 3902 elements, 5 mm: 9991 elements, 2.5 mm: 52627 elements.
+- **Bar heated 50 K** (7.5 s). Free thermal expansion and its restraint (Timoshenko & Goodier, Theory of Elasticity, ch. 14). 10 mm: 5836 elements, 5 mm: 10727 elements, 2.5 mm: 23493 elements.

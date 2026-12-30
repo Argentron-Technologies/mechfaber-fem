@@ -5,7 +5,7 @@ to the extent copyright applies.
 LICENCE
 mechfaber-fem is licensed under the GNU Affero General Public License, version
 3 only (AGPL-3.0-only). The complete text is in the file LICENSE. This covers
-engine/ (except engine/src/join/), bench/, Bindings/, scripts/ and
+engine/ (except engine/src/join/), bench/, Bindings/, examples/, scripts/ and
 validation/.
 
 It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;

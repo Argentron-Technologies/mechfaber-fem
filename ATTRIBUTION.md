@@ -1,6 +1,6 @@
 # Attribution
 
-mechfaber-fem's own code (`engine/` except `engine/src/join/`, `bench/`, `Bindings/`, `scripts/`, `validation/`) is
+mechfaber-fem's own code (`engine/` except `engine/src/join/`, `bench/`, `Bindings/`, `examples/`, `scripts/`, `validation/`) is
 Argentron Technologies Private Limited's; see `NOTICE`. The rest is listed here.
 
 ## FieldCraft (MIT OR Apache-2.0)
