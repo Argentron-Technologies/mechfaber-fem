@@ -1,12 +1,12 @@
-# Building femx
+# Building mechfaber-fem
 
 | Script | Run it on | What it does |
 |---|---|---|
-| `build.ps1` | Windows | builds and tests femx for Windows |
-| `build.sh` | a Mac (Apple silicon) or Linux (x64) | builds and tests femx for that system |
-| `build-all.ps1` | Windows | does all three, then makes the one Femx.NET package |
+| `build.ps1` | Windows | builds and tests mechfaber-fem for Windows |
+| `build.sh` | a Mac (Apple silicon) or Linux (x64) | builds and tests mechfaber-fem for that system |
+| `build-all.ps1` | Windows | does all three, then makes the one MechFaber.Fem package |
 
-Run them from the repository's root. Each builds the engine (`mechfaber-femx`)
+Run them from the repository's root. Each builds the engine (`mechfaber-fem`)
 and puts it in `dist/native/<platform>/`, which is not in git.
 
 ## One platform
@@ -27,7 +27,7 @@ pwsh scripts/build-all.ps1 -Suffix local.2 -Feed C:\packages
 
 | Option | Default | |
 |---|---|---|
-| `-Suffix` | `local.1` | the end of the package's version: `0.27.0-local.1`. The rest is femx's own version |
+| `-Suffix` | `local.1` | the end of the package's version: `0.27.0-local.1`. The rest is mechfaber-fem's own version |
 | `-Feed` | `dist/packages` | the folder the package goes to |
 | `-Mac` | `mac` | the Mac's ssh name |
 | `-Distro` | `Ubuntu-22.04` | the WSL system Linux is built in |
@@ -48,9 +48,9 @@ It stops at the first thing that fails and makes no package then. An existing pa
 
 Change the version in all of these; the build stops if `Cargo.lock` does not agree:
 
-- `femx/Cargo.toml` (then `cargo build` once, which updates `Cargo.lock`)
-- `Bindings/DotNet/Femx/Femx.NET/Femx.NET.csproj`
-- `Bindings/DotNet/Femx/README.md`: what is new, where it says so
+- `engine/Cargo.toml` (then `cargo build` once, which updates `Cargo.lock`)
+- `Bindings/DotNet/Fem/MechFaber.Fem/MechFaber.Fem.csproj`
+- `Bindings/DotNet/Fem/README.md`: what is new, where it says so
 
 ## What each system needs
 
@@ -67,5 +67,5 @@ Change the version in all of these; the build stops if `Cargo.lock` does not agr
 | `ssh.exe ended with non-zero exit code: 255` | the Mac is off or asleep, or its ssh name is wrong: try `ssh mac` |
 | `the Mac build failed` | read `dist/mac.log` and `dist/mac.err.log` |
 | `Cargo.lock needs to be updated but --locked was passed` | run `cargo build` once and commit `Cargo.lock` |
-| a file cannot be written in `target/release` | a program is still running femx from there: close it |
-| the Mac or Linux builds a source file that was deleted here | delete it in `~/femx-build/FEM` there: only new and changed files are sent |
+| a file cannot be written in `target/release` | a program is still running mechfaber-fem from there: close it |
+| the Mac or Linux builds a source file that was deleted here | delete it in `~/mechfaber-fem-build/FEM` there: only new and changed files are sent |

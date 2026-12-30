@@ -1,9 +1,9 @@
-# mechfaber-femx: MechFaber's finite element engine
+# mechfaber-fem: MechFaber's finite element engine
 # Copyright (c) 2026-27 Argentron Technologies Private Limited,
 # to the extent copyright applies.
 # SPDX-License-Identifier: AGPL-3.0-only
 #
-# This file is part of mechfaber-femx, which is free software: you can redistribute it
+# This file is part of mechfaber-fem, which is free software: you can redistribute it
 # and/or modify it under the terms of the GNU Affero General Public License, version 3
 # only, as published by the Free Software Foundation. It is distributed WITHOUT ANY
 # WARRANTY; see the file LICENSE for more details.
@@ -11,7 +11,7 @@
 # Alternatively, this file may be used under the terms of a written commercial licence
 # agreement with Argentron Technologies Private Limited. See the file NOTICE.
 
-"""A third reading of the natural frequencies, where femx and CalculiX differ: K and M assembled here
+"""A third reading of the natural frequencies, where mechfaber-fem and CalculiX differ: K and M assembled here
 from the deck (the element's definition; the mass exact for a straight-sided element) and solved by
 scipy's shift-invert Lanczos with a sparse LU factorization.
 
@@ -112,15 +112,15 @@ def main():
     folder = os.path.dirname(os.path.abspath(args.saved))
     recs = json.load(open(args.saved))
     for r in recs:
-        a, b = r.get("femx_hz") or [], r.get("ccx_hz") or []
+        a, b = r.get("fem_hz") or [], r.get("ccx_hz") or []
         if not a or not b or max(abs(p - q) / q for p, q in zip(a, b)) <= 0.001 or r["elements"] > args.limit:
             continue
         third = frequencies(os.path.join(folder, r["name"] + ".inp"))
         r["third_hz"] = third
-        r["femx_from_third_pct"] = max(abs(p - q) / q * 100 for p, q in zip(a, third))
+        r["fem_from_third_pct"] = max(abs(p - q) / q * 100 for p, q in zip(a, third))
         r["ccx_from_third_pct"] = max(abs(p - q) / q * 100 for p, q in zip(b, third))
-        print(r["name"], "femx", a, "| CalculiX", [round(v, 2) for v in b], "| here", [round(v, 2) for v in third],
-              f"| femx {r['femx_from_third_pct']:.2g}% off, CalculiX {r['ccx_from_third_pct']:.2g}% off", flush=True)
+        print(r["name"], "mechfaber-fem", a, "| CalculiX", [round(v, 2) for v in b], "| here", [round(v, 2) for v in third],
+              f"| mechfaber-fem {r['fem_from_third_pct']:.2g}% off, CalculiX {r['ccx_from_third_pct']:.2g}% off", flush=True)
     json.dump(recs, open(args.saved, "w"), indent=1)
 
 

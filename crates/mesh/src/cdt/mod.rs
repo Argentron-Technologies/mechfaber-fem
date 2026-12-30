@@ -187,7 +187,7 @@ pub fn tetrahedralize(surface: &BoundarySurface, options: &CdtOptions) -> Result
 pub fn tetrahedralize_from(surface: &BoundarySurface, options: &CdtOptions, ready: Option<Triangulation>) -> Result<TetMesh> {
     let clock = std::time::Instant::now();
     let say = |what: &str| {
-        if std::env::var("FEMX_DEBUG").is_ok() {
+        if std::env::var("MECHFABER_FEM_DEBUG").is_ok() {
             eprintln!("  cdt: {what} at {:.0} ms", clock.elapsed().as_secs_f64() * 1e3);
         }
     };

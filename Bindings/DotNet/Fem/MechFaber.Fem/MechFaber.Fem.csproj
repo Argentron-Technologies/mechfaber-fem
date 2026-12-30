@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>MechFaber.Fem</AssemblyName>
+    <RootNamespace>MechFaber.Fem</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>MechFaber.Fem</PackageId>
+    <VersionPrefix>0.28.0</VersionPrefix>
+    <Authors>Argentron Technologies</Authors>
+    <Description>
+      .NET client for mechfaber-fem, MechFaber's finite element engine: a process client for the engine's
+      worker (static, modal and thermal solves over JSON lines).
+    </Description>
+    <PackageTags>fem;fea;finite-element;stress;fatigue;mechfaber</PackageTags>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026-27 Argentron Technologies Private Limited, to the extent copyright applies.</Copyright>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" Visible="false" />
+    <!-- What the engine is made of, and under which licences (FieldCraft's crates are MIT OR Apache-2.0). -->
+    <None Include="../../../../ATTRIBUTION.md" Pack="true" PackagePath="licenses/" Visible="false" />
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="licenses/" Visible="false" />
+    <None Include="../../../../NOTICE" Pack="true" PackagePath="licenses/" Visible="false" />
+    <None Include="../../../../crates/LICENSE-MIT" Pack="true" PackagePath="licenses/FieldCraft/" Visible="false" />
+    <None Include="../../../../crates/LICENSE-APACHE" Pack="true" PackagePath="licenses/FieldCraft/" Visible="false" />
+    <None Include="../../../../crates/NOTICE" Pack="true" PackagePath="licenses/FieldCraft/" Visible="false" />
+    <!-- The other Rust libraries in the program: written by scripts/licenses.py before packing. -->
+    <None Include="../../../../dist/THIRD-PARTY-LICENSES.txt" Condition="Exists('../../../../dist/THIRD-PARTY-LICENSES.txt')" Pack="true" PackagePath="licenses/" Visible="false" />
+  </ItemGroup>
+
+  <!-- The local build (this machine's platform) is copied next to tests and apps for development; it is not
+       packed. The package carries the release builds from dist/native/<rid>/ as runtimes/<rid>/native/, where
+       the .NET host finds the library and FemRuntime finds the program. -->
+  <ItemGroup Condition="Exists('$(FemNativeDir)$(FemProgramFile)')">
+    <None Include="$(FemNativeDir)$(FemProgramFile)" Link="$(FemProgramFile)" Pack="false" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(FemDistNative)win-x64/*" Condition="Exists('$(FemDistNative)win-x64/mechfaber-fem.exe')" Pack="true" PackagePath="runtimes/win-x64/native/" Visible="false" />
+    <None Include="$(FemDistNative)osx-arm64/*" Condition="'$(FemWindowsOnly)' != 'true' and Exists('$(FemDistNative)osx-arm64/mechfaber-fem')" Pack="true" PackagePath="runtimes/osx-arm64/native/" Visible="false" />
+    <None Include="$(FemDistNative)linux-x64/*" Condition="'$(FemWindowsOnly)' != 'true' and Exists('$(FemDistNative)linux-x64/mechfaber-fem')" Pack="true" PackagePath="runtimes/linux-x64/native/" Visible="false" />
+  </ItemGroup>
+  <!-- A package without a platform's engine fails there at run time. A Windows-only package is asked for
+       explicitly: dotnet pack -p:FemWindowsOnly=true; other platforms' builds that lie there from before stay out. -->
+  <Target Name="FemCheckNatives" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('../../../../dist/THIRD-PARTY-LICENSES.txt')"
+           Text="run python scripts/licenses.py dist/THIRD-PARTY-LICENSES.txt before packing: the package must carry its libraries' licences" />
+    <Error Condition="!Exists('$(FemDistNative)win-x64/mechfaber-fem.exe')"
+           Text="dist/native/win-x64 must hold mechfaber-fem.exe before packing" />
+    <Error Condition="'$(FemWindowsOnly)' != 'true' and (!Exists('$(FemDistNative)osx-arm64/mechfaber-fem') or !Exists('$(FemDistNative)linux-x64/mechfaber-fem'))"
+           Text="dist/native/{osx-arm64,linux-x64} must hold the program before packing (or pack for Windows alone with -p:FemWindowsOnly=true)" />
+  </Target>
+
+</Project>

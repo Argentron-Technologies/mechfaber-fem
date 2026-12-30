@@ -19,5 +19,5 @@ serde = { workspace = true }
 num-complex = { workspace = true }
 libm = { workspace = true }
 # MODIFIED for MechFaber (not in FieldCraft 2c3064e7): faer's approximate minimum degree ordering
-# (src/ordering.rs, fill_reducing_order), the same faer femx factorises with.
+# (src/ordering.rs, fill_reducing_order), the same faer mechfaber-fem factorises with.
 faer = "=0.24.4"

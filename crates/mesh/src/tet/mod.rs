@@ -803,7 +803,7 @@ pub fn quality_mesh_on(
             })?;
             Ok(r)
         };
-        let show = std::env::var("FEMX_DEBUG").is_ok();
+        let show = std::env::var("MECHFABER_FEM_DEBUG").is_ok();
         let began = std::time::Instant::now();
         let (mut whole, mut said, held) = blocks::work(&cx, &cuts.slices(&cx)?, &o.frozen_faces, global, &steps)?;
         lap(&mut report, "slices");

@@ -1,9 +1,9 @@
-# mechfaber-femx: MechFaber's finite element engine
+# mechfaber-fem: MechFaber's finite element engine
 # Copyright (c) 2026-27 Argentron Technologies Private Limited,
 # to the extent copyright applies.
 # SPDX-License-Identifier: AGPL-3.0-only
 #
-# This file is part of mechfaber-femx, which is free software: you can redistribute it
+# This file is part of mechfaber-fem, which is free software: you can redistribute it
 # and/or modify it under the terms of the GNU Affero General Public License, version 3
 # only, as published by the Free Software Foundation. It is distributed WITHOUT ANY
 # WARRANTY; see the file LICENSE for more details.

@@ -1,6 +1,6 @@
 # Attribution
 
-mechfaber-femx's own code (`femx/` except `femx/src/join/`, `bench/`, `Bindings/`, `scripts/`, `validation/`) is
+mechfaber-fem's own code (`engine/` except `engine/src/join/`, `bench/`, `Bindings/`, `scripts/`, `validation/`) is
 Argentron Technologies Private Limited's; see `NOTICE`. The rest is listed here.
 
 ## FieldCraft (MIT OR Apache-2.0)
@@ -51,8 +51,8 @@ They stay under FieldCraft's licence.
 
 | File | Adapted from (same commit) | Changes |
 |---|---|---|
-| `femx/src/join/mod.rs` | `crates/engine/src/cmd/tet_join.rs` | works on FEA surface files instead of FieldCraft's design bodies; errors as strings; the merging of the meshed bodies' nodes and the rebuilt boundary are new |
-| `femx/src/join/stitch.rs` | `crates/geometry/src/stitch.rs` | works on a local surface struct; errors as strings; the report and test helpers left out |
+| `engine/src/join/mod.rs` | `crates/engine/src/cmd/tet_join.rs` | works on FEA surface files instead of FieldCraft's design bodies; errors as strings; the merging of the meshed bodies' nodes and the rebuilt boundary are new |
+| `engine/src/join/stitch.rs` | `crates/geometry/src/stitch.rs` | works on a local surface struct; errors as strings; the report and test helpers left out |
 
 ## Methods from the literature
 

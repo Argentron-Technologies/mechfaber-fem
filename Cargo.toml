@@ -1,11 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/*", "bench", "femx"]
+members = ["crates/*", "bench", "engine"]
 
 [workspace.package]
 version = "0.10.1"
 edition = "2024"
-license = "MIT OR Apache-2.0"   # FieldCraft's crates; femx and bench say their own
+license = "MIT OR Apache-2.0"   # FieldCraft's crates; mechfaber-fem and bench say their own
 rust-version = "1.95"
 
 [workspace.dependencies]
@@ -16,7 +16,7 @@ fieldcraft-fem = { path = "crates/fem" }
 fieldcraft-solver = { path = "crates/solver" }
 fieldcraft-fcm = { path = "crates/fcm" }
 # No geometry kernel is linked: the host (MechFaber, on the solidcore kernel)
-# tessellates the solid and writes the FEA surface file mechfaber-femx reads.
+# tessellates the solid and writes the FEA surface file mechfaber-fem reads.
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip", "raw_value"] }

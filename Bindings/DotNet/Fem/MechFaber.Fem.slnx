@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MechFaber.Fem/MechFaber.Fem.csproj" />
+  <Project Path="MechFaber.Fem.Tests/MechFaber.Fem.Tests.csproj" />
+</Solution>

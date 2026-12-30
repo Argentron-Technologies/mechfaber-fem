@@ -1,7 +1,7 @@
 # Bolts and pins by contact: tried, not taken (2026-12-19)
 
 An attempt to hold `fea`'s bolts and pins by FieldCraft's mortar contact (a steel mating plate
-under each bolt with friction and preload, a steel pin in each bore) instead of femx's glued
+under each bolt with friction and preload, a steel pin in each bore) instead of mechfaber-fem's glued
 clamp and compression-only springs. It ran, but too slowly to use: on a 21,000-element bracket
 the preload took about 3 minutes, and the service load more than 15 minutes. Discarded:
 MechFaber's robot checks (`verify`) hold parts at their ports and never use bolts.
@@ -25,4 +25,4 @@ What was learned, for whoever takes it up again:
    is dragged (fcvalid.rs, `fcvalid_friction_and_lift_off`).
 
 If a bolted joint matters for a part (one that may open or slide), the cheaper route is a
-preloaded-bolt check in femx's own solver.
+preloaded-bolt check in mechfaber-fem's own solver.

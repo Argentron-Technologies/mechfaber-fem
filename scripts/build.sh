@@ -1,10 +1,10 @@
 #!/bin/bash
-# mechfaber-femx: MechFaber's finite element engine
+# mechfaber-fem: MechFaber's finite element engine
 # Copyright (c) 2026-27 Argentron Technologies Private Limited,
 # to the extent copyright applies.
 # SPDX-License-Identifier: AGPL-3.0-only
 #
-# This file is part of mechfaber-femx, which is free software: you can redistribute it
+# This file is part of mechfaber-fem, which is free software: you can redistribute it
 # and/or modify it under the terms of the GNU Affero General Public License, version 3
 # only, as published by the Free Software Foundation. It is distributed WITHOUT ANY
 # WARRANTY; see the file LICENSE for more details.
@@ -12,7 +12,7 @@
 # Alternatively, this file may be used under the terms of a written commercial licence
 # agreement with Argentron Technologies Private Limited. See the file NOTICE.
 
-# Builds and tests femx on a Mac (Apple silicon) or Linux (x64); the engine goes to
+# Builds and tests mechfaber-fem on a Mac (Apple silicon) or Linux (x64); the engine goes to
 # dist/native/osx-arm64 or dist/native/linux-x64.
 #
 #   bash scripts/build.sh [--no-test] [--out <folder>]
@@ -34,7 +34,7 @@ done
 case "$(uname -s)-$(uname -m)" in
     Darwin-arm64) rid=osx-arm64 ;;
     Linux-x86_64) rid=linux-x64 ;;
-    *) echo "femx is built for Apple silicon Macs and x64 Linux, not $(uname -s) $(uname -m)" >&2; exit 1 ;;
+    *) echo "mechfaber-fem is built for Apple silicon Macs and x64 Linux, not $(uname -s) $(uname -m)" >&2; exit 1 ;;
 esac
 out=${out:-dist/native/$rid}
 
@@ -50,18 +50,18 @@ if [ $rid = linux-x64 ]; then
 fi
 
 echo "== build"
-cargo build --release --locked -p mechfaber-femx
+cargo build --release --locked -p mechfaber-fem
 
 if [ $test = 1 ]; then
     echo "== Rust tests"
-    cargo test --release --locked -p mechfaber-femx -- --test-threads=4
+    cargo test --release --locked -p mechfaber-fem -- --test-threads=4
 
     echo "== .NET tests"
-    dotnet test Bindings/DotNet/Femx/Femx.slnx -c Release
+    dotnet test Bindings/DotNet/Fem/MechFaber.Fem.slnx -c Release
 fi
 
 mkdir -p "$out"
-cp target/release/mechfaber-femx "$out/"
+cp target/release/mechfaber-fem "$out/"
 # (a Mac's binaries are left whole: stripping one breaks its signature)
-if [ $rid = linux-x64 ]; then strip "$out/mechfaber-femx"; fi
-echo "== done: $(target/release/mechfaber-femx --version) in $out"
+if [ $rid = linux-x64 ]; then strip "$out/mechfaber-fem"; fi
+echo "== done: $(target/release/mechfaber-fem --version) in $out"

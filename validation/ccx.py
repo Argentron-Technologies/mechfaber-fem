@@ -1,9 +1,9 @@
-# mechfaber-femx: MechFaber's finite element engine
+# mechfaber-fem: MechFaber's finite element engine
 # Copyright (c) 2026-27 Argentron Technologies Private Limited,
 # to the extent copyright applies.
 # SPDX-License-Identifier: AGPL-3.0-only
 #
-# This file is part of mechfaber-femx, which is free software: you can redistribute it
+# This file is part of mechfaber-fem, which is free software: you can redistribute it
 # and/or modify it under the terms of the GNU Affero General Public License, version 3
 # only, as published by the Free Software Foundation. It is distributed WITHOUT ANY
 # WARRANTY; see the file LICENSE for more details.
@@ -13,7 +13,7 @@
 
 """The same problems, solved by CalculiX.
 
-For each job (a `*.job.json` of the benchmark or real-part runs) femx solves it and writes the
+For each job (a `*.job.json` of the benchmark or real-part runs) mechfaber-fem solves it and writes the
 discrete problem it solved (`export_inp`: its mesh, held freedoms and nodal loads) as a CalculiX
 deck; CalculiX (`ccx`, here through WSL) solves that deck; and the two answers are set side by
 side: the displacement at every node, and the peak von Mises stress over the elements clear of
@@ -21,8 +21,8 @@ supports and loads.
 
 What this checks: the element, the assembly, the solve and the stress, against an independent
 solver. What it does not: the mesh and the way supports and loads are put on it, which both
-solvers share. With --verified the deck is the finest mesh femx's own stress check reached, so
-CalculiX's peak on it is a converged reference for the figure femx reports.
+solvers share. With --verified the deck is the finest mesh mechfaber-fem's own stress check reached, so
+CalculiX's peak on it is a converged reference for the figure mechfaber-fem reports.
 
     python validation/ccx.py --jobs "validation/out/hole_*.job.json" [--verified] [--report CCX.md]
 """
@@ -232,7 +232,7 @@ def one(exe, jp, out, verified, threads, timeout):
     name = os.path.basename(jp)[: -len(".job.json")] + ("_v" if verified else "")
     job = json.load(open(jp))
     inp = os.path.join(out, name + ".inp")
-    for stale in (inp, inp[:-4] + ".dat", inp[:-4] + ".femx.json"):
+    for stale in (inp, inp[:-4] + ".dat", inp[:-4] + ".fem.json"):
         if os.path.exists(stale):
             os.replace(stale, stale + ".old")
     job.update(export_inp=inp.replace("\\", "/"), verify_stress=verified, verify_mesh=False, buckling=False)
@@ -243,24 +243,24 @@ def one(exe, jp, out, verified, threads, timeout):
     rec = {"name": name, "verified": verified}
     t = time.time()
     subprocess.run([exe, jq, rq], check=False, stderr=subprocess.DEVNULL)
-    rec["femx_s"] = round(time.time() - t, 1)
+    rec["fem_s"] = round(time.time() - t, 1)
     try:
         a = json.load(open(rq))
     except (OSError, ValueError):
-        a = {"ok": False, "error": "femx wrote no answer"}
+        a = {"ok": False, "error": "mechfaber-fem wrote no answer"}
     if not a.get("ok"):
-        rec["error"] = "femx: " + str(a.get("error", ""))[:200]
+        rec["error"] = "mechfaber-fem: " + str(a.get("error", ""))[:200]
         return rec
     res = a["result"]
-    rec["femx_reported_mpa"] = res.get("max_von_mises_mpa", res.get("peak_mpa"))
+    rec["fem_reported_mpa"] = res.get("max_von_mises_mpa", res.get("peak_mpa"))
     chk = res.get("stress_check") or res
     for k in ("tolerance_pct", "peak_error_pct", "peak_at_band_edge"):
         rec[k] = chk.get(k)
     rec["degenerate"] = (res.get("degenerate_elements") or {}).get("count", (res.get("coarse", {}).get("mesh") or {}).get("degenerate_elements"))
     rec["cleaned"] = (res.get("input") or {}).get("cleaned")
-    rec["femx_hz"] = [f for f in (res.get("frequencies_hz") or []) if isinstance(f, (int, float))][:3]
+    rec["fem_hz"] = [f for f in (res.get("frequencies_hz") or []) if isinstance(f, (int, float))][:3]
     rec["status"] = chk.get("status")
-    side = json.load(open(inp[:-4] + ".femx.json"))
+    side = json.load(open(inp[:-4] + ".fem.json"))
     nodes, elements = side["nodes"], side["elements"]
     rec.update(nodes=nodes, elements=elements)
     took, err = run_ccx(out, name, threads, timeout)
@@ -272,8 +272,8 @@ def one(exe, jp, out, verified, threads, timeout):
     rec["ccx_hz"] = read_frequencies(inp[:-4] + ".dat")[:3]
     uf = np.array(side["u"]).reshape(nodes, 3)
     x, tets, fixed, loads, mat = read_inp(inp)
-    # (the third value: femx's displacements read as stress at CalculiX's own integration points)
-    rec["residual_femx"], rec["work_femx"], same = residual(x, tets, fixed, loads, mat, uf)
+    # (the third value: mechfaber-fem's displacements read as stress at CalculiX's own integration points)
+    rec["residual_fem"], rec["work_fem"], same = residual(x, tets, fixed, loads, mat, uf)
     rec["residual_ccx"], rec["work_ccx"], _ = residual(x, tets, fixed, loads, mat, u)
     rec["ccx_solver"] = "spooles"
     if np.abs(u - uf).max() > 1e-4 * np.abs(uf).max():
@@ -286,7 +286,7 @@ def one(exe, jp, out, verified, threads, timeout):
             r2, w2, _ = residual(x, tets, fixed, loads, mat, u2)
             rec["residual_ccx_spooles"] = rec["residual_ccx"]
             top = np.abs(uf).max()
-            # CalculiX's two solvers against each other, and each against femx: said, not hidden
+            # CalculiX's two solvers against each other, and each against mechfaber-fem: said, not hidden
             rec["ccx_solvers_apart_pct"] = float(100.0 * np.abs(u2 - u).max() / top)
             rec["u_diff_spooles_pct"] = float(100.0 * np.abs(u - uf).max() / top)
             rec["u_diff_iterative_pct"] = float(100.0 * np.abs(u2 - uf).max() / top)
@@ -294,7 +294,7 @@ def one(exe, jp, out, verified, threads, timeout):
                 u, vm = u2, vm2
                 rec.update(residual_ccx=r2, work_ccx=w2, ccx_solver="iterative Cholesky", ccx_s=round(took + took2, 1))
                 inp = os.path.join(out, name + "_it.inp")
-    rec["work_diff_pct"] = 100.0 * (rec["work_femx"] - rec["work_ccx"]) / rec["work_ccx"] if rec["work_ccx"] else 0.0
+    rec["work_diff_pct"] = 100.0 * (rec["work_fem"] - rec["work_ccx"]) / rec["work_ccx"] if rec["work_ccx"] else 0.0
     scale = np.abs(uf).max()
     rec["u_max_mm"] = float(np.linalg.norm(uf, axis=1).max())
     rec["u_ccx_max_mm"] = float(np.linalg.norm(u, axis=1).max())
@@ -307,23 +307,23 @@ def one(exe, jp, out, verified, threads, timeout):
         clear = np.ones(elements, dtype=bool)
     judged = np.array(side.get("el_vm_judged") or [], dtype=float)
     if judged.size == elements and (judged > 0).any():
-        # femx's own peak on this mesh (its judged points), and CalculiX's in every element that holds one:
+        # mechfaber-fem's own peak on this mesh (its judged points), and CalculiX's in every element that holds one:
         # where an element straddles the edge of a support's zone the two differ from the strict figures
-        rec["vm_femx_judged_mpa"] = float(judged.max())
+        rec["vm_fem_judged_mpa"] = float(judged.max())
         rec["vm_ccx_wide_mpa"] = float(vm[judged > 0].max())
     if clear.any():
-        rec["vm_femx_mpa"] = float(vf[clear].max())
+        rec["vm_fem_mpa"] = float(vf[clear].max())
         rec["vm_ccx_mpa"] = float(vm[clear].max())
-        rec["vm_diff_pct"] = 100.0 * (rec["vm_femx_mpa"] - rec["vm_ccx_mpa"]) / rec["vm_ccx_mpa"] if rec["vm_ccx_mpa"] > 0 else 0.0
+        rec["vm_diff_pct"] = 100.0 * (rec["vm_fem_mpa"] - rec["vm_ccx_mpa"]) / rec["vm_ccx_mpa"] if rec["vm_ccx_mpa"] > 0 else 0.0
         # element by element, among those that matter (above a tenth of the peak)
         big = clear & (vm > 0.1 * rec["vm_ccx_mpa"])
         rec["vm_worst_element_pct"] = float(100.0 * np.abs(vf[big] - vm[big]).max() / rec["vm_ccx_mpa"]) if big.any() else 0.0
-        # the same points in both: femx's displacements read where CalculiX reads its stress
+        # the same points in both: mechfaber-fem's displacements read where CalculiX reads its stress
         rec["vm_same_points_mpa"] = float(same[clear].max())
         rec["vm_same_points_diff_pct"] = 100.0 * (rec["vm_same_points_mpa"] - rec["vm_ccx_mpa"]) / rec["vm_ccx_mpa"] if rec["vm_ccx_mpa"] > 0 else 0.0
         rec["vm_same_points_worst_element_pct"] = float(100.0 * np.abs(same[big] - vm[big]).max() / rec["vm_ccx_mpa"]) if big.any() else 0.0
         # the critical-distance stress round each refined spot, CalculiX's (element means, the elements whose
-        # centroid is within the radius) beside femx's own (integration points within it)
+        # centroid is within the radius) beside mechfaber-fem's own (integration points within it)
         spots = (chk.get("spots") or []) if isinstance(chk, dict) else []
         if any(isinstance(sp.get("critical_distance"), dict) for sp in spots):
             dat = inp[:-4] + ".dat"
@@ -336,7 +336,7 @@ def one(exe, jp, out, verified, threads, timeout):
                 if not isinstance(cd, dict):
                     continue
                 theirs = critical_distance(x, tets, mv, clear, sp["at_mm"], cd["radius_mm"])
-                rec["critical_distance"].append({"at_mm": sp["at_mm"], "state": sp.get("state"), "femx_mpa": cd["mpa"], "femx_state": cd["state"], "ccx_mpa": theirs,
+                rec["critical_distance"].append({"at_mm": sp["at_mm"], "state": sp.get("state"), "fem_mpa": cd["mpa"], "fem_state": cd["state"], "ccx_mpa": theirs,
                                                  "diff_pct": None if not theirs else 100.0 * (cd["mpa"] - theirs) / theirs})
         rec["judged"] = chk.get("judged") if isinstance(chk, dict) else None
         # CalculiX's own reading at the nodes (extrapolated, averaged): over the nodes clear of supports and loads
@@ -355,7 +355,7 @@ def one(exe, jp, out, verified, threads, timeout):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exe", default=os.path.join(os.path.dirname(HERE), "target", "release", "mechfaber-femx" + (".exe" if os.name == "nt" else "")))
+    ap.add_argument("--exe", default=os.path.join(os.path.dirname(HERE), "target", "release", "mechfaber-fem" + (".exe" if os.name == "nt" else "")))
     ap.add_argument("--jobs", nargs="+", required=True)
     ap.add_argument("--out", default=os.path.join(HERE, "out", "ccx"))
     ap.add_argument("--verified", action="store_true")
@@ -373,9 +373,9 @@ def main():
             print(f"{rec['name']}: {rec['error']}", flush=True)
         else:
             print(f"{rec['name']}: {rec['elements']} el | u {rec['u_max_mm']:.5g} mm, worst node {rec['u_worst_diff_pct']:.2g}%, work {rec['work_diff_pct']:+.2g}% | "
-                  f"residual femx {rec['residual_femx']:.1e} ccx {rec['residual_ccx']:.1e} ({rec['ccx_solver']}) | "
-                  f"vM femx {rec['vm_femx_mpa']:.5g} ccx points {rec['vm_ccx_mpa']:.5g} nodes {rec.get('vm_ccx_nodes_mpa', 0):.5g}, same points {rec['vm_same_points_diff_pct']:+.2g}% | "
-                  f"femx {rec['femx_s']} s, ccx {rec['ccx_s']} s", flush=True)
+                  f"residual mechfaber-fem {rec['residual_fem']:.1e} ccx {rec['residual_ccx']:.1e} ({rec['ccx_solver']}) | "
+                  f"vM mechfaber-fem {rec['vm_fem_mpa']:.5g} ccx points {rec['vm_ccx_mpa']:.5g} nodes {rec.get('vm_ccx_nodes_mpa', 0):.5g}, same points {rec['vm_same_points_diff_pct']:+.2g}% | "
+                  f"mechfaber-fem {rec['fem_s']} s, ccx {rec['ccx_s']} s", flush=True)
         if args.save:
             json.dump(done, open(args.save, "w"), indent=1)
     return 0

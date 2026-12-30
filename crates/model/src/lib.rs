@@ -142,7 +142,7 @@ pub const MAX_COORD: f64 = 1e9; // unit-factors: a cap on hostile input, in metr
 
 /// Most definitions of one kind (sets, materials, sections, …) a model holds.
 ///
-/// MODIFIED for MechFaber: 100_000 upstream. femx's large-deflection model (femx/src/largedef.rs)
+/// MODIFIED for MechFaber: 100_000 upstream. mechfaber-fem's large-deflection model (engine/src/largedef.rs)
 /// gives every loaded node its own set and load, and a free body held by inertia relief loads
 /// nearly every node, so a body of more than 100_000 nodes was refused. Raised to the node cap.
 pub const MAX_DEFINITIONS: usize = MAX_NODES;

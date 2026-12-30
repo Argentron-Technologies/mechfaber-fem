@@ -1,9 +1,9 @@
-# mechfaber-femx: MechFaber's finite element engine
+# mechfaber-fem: MechFaber's finite element engine
 # Copyright (c) 2026-27 Argentron Technologies Private Limited,
 # to the extent copyright applies.
 # SPDX-License-Identifier: AGPL-3.0-only
 #
-# This file is part of mechfaber-femx, which is free software: you can redistribute it
+# This file is part of mechfaber-fem, which is free software: you can redistribute it
 # and/or modify it under the terms of the GNU Affero General Public License, version 3
 # only, as published by the Free Software Foundation. It is distributed WITHOUT ANY
 # WARRANTY; see the file LICENSE for more details.
@@ -13,7 +13,7 @@
 
 """Validation benchmarks: the engine against published and closed-form targets, at three mesh sizes each.
 
-    python -I validation/run.py [--exe target/release/mechfaber-femx] [--only NAME] [--out validation/out]
+    python -I validation/run.py [--exe target/release/mechfaber-fem] [--only NAME] [--out validation/out]
 
 Writes results.json and REPORT.md beside the working files. Exit code 1 when a case misses its
 acceptance threshold at its finest mesh. Units: mm, N, MPa.
@@ -172,7 +172,7 @@ def thermal(exe, out):
 CASES = {"le1": le1, "le10": le10, "hole": hole, "notch": notch, "lame": lame, "thermal": thermal}
 
 
-def main(cases=CASES, here=HERE, program="mechfaber-femx", names="validation/run.py"):
+def main(cases=CASES, here=HERE, program="mechfaber-fem", names="validation/run.py"):
     ap = argparse.ArgumentParser()
     ap.add_argument("--exe", default=os.path.join(os.path.dirname(here), "target", "release", program + (".exe" if os.name == "nt" else "")))
     ap.add_argument("--only")

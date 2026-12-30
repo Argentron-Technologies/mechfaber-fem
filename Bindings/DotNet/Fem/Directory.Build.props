@@ -1,0 +1,30 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- The prebuilt engine (cargo build -release at the repository's root). Nothing here builds Rust.
+       Override the folder with -p:FemNativeDir=... ; the default is the repository's cargo release output. -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <FemProgramFile>mechfaber-fem.exe</FemProgramFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+    <FemProgramFile>mechfaber-fem</FemProgramFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+    <FemProgramFile>mechfaber-fem</FemProgramFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <FemNativeDir Condition="'$(FemNativeDir)' == ''">$(MSBuildThisFileDirectory)../../../target/release/</FemNativeDir>
+    <!-- The release builds of every platform, which the package carries: dist/native/<rid>/ at the repository's root. -->
+    <FemDistNative>$(MSBuildThisFileDirectory)../../../dist/native/</FemDistNative>
+  </PropertyGroup>
+
+</Project>

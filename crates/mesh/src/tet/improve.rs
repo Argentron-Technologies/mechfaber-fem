@@ -553,7 +553,7 @@ pub fn improve(cx: &mut TetComplex, ctx: &Context, o: &ImproveOptions) -> Result
             let (was, start) = (vertices_of(cx, &list), cx.now());
             stats.inserted += insertion_pass(cx, ctx, &list, budget, o.good)?;
             note(cx, &mut tried.inserted, &was, start);
-            if std::env::var("FEMX_DEBUG").is_ok() {
+            if std::env::var("MECHFABER_FEM_DEBUG").is_ok() {
                 eprintln!("  improve {}: smooth {:?}, flips {:?}, {} of {all} insertions tried {:?}; {stats:?}", stats.passes, t1, t2 - t1, was.len(), clock.elapsed() - t2);
             }
         }

@@ -1,9 +1,9 @@
-# mechfaber-femx: MechFaber's finite element engine
+# mechfaber-fem: MechFaber's finite element engine
 # Copyright (c) 2026-27 Argentron Technologies Private Limited,
 # to the extent copyright applies.
 # SPDX-License-Identifier: AGPL-3.0-only
 #
-# This file is part of mechfaber-femx, which is free software: you can redistribute it
+# This file is part of mechfaber-fem, which is free software: you can redistribute it
 # and/or modify it under the terms of the GNU Affero General Public License, version 3
 # only, as published by the Free Software Foundation. It is distributed WITHOUT ANY
 # WARRANTY; see the file LICENSE for more details.
@@ -51,7 +51,7 @@ def built_from(manifest, package):
 
 def main():
     out = Path(sys.argv[1])
-    manifest, package = (Path(sys.argv[2]), sys.argv[3]) if len(sys.argv) > 3 else (ROOT / "Cargo.toml", "mechfaber-femx")
+    manifest, package = (Path(sys.argv[2]), sys.argv[3]) if len(sys.argv) > 3 else (ROOT / "Cargo.toml", "mechfaber-fem")
     texts, without = {}, []
     for p in built_from(manifest, package):
         files = [f for f in sorted(Path(p["manifest_path"]).parent.iterdir()) if f.is_file() and f.name.lower().startswith(NAMES)]

@@ -1,6 +1,6 @@
 # Validation benchmarks
 
-Engine: `mechfaber-femx 0.26.0`. Made by `validation/run.py`; every figure below is from that run.
+Engine: `mechfaber-fem 0.26.0`. Made by `validation/run.py`; every figure below is from that run.
 
 Each case is solved at three element sizes. The error is against the published or closed-form target;
 a case passes when its finest mesh is within the acceptance threshold. Units: mm, N, MPa.

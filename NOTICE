@@ -1,11 +1,11 @@
-mechfaber-femx: MechFaber's finite element engine
+mechfaber-fem: MechFaber's finite element engine
 Copyright (c) 2026-27 Argentron Technologies Private Limited,
 to the extent copyright applies.
 
 LICENCE
-mechfaber-femx is licensed under the GNU Affero General Public License, version
+mechfaber-fem is licensed under the GNU Affero General Public License, version
 3 only (AGPL-3.0-only). The complete text is in the file LICENSE. This covers
-femx/ (except femx/src/join/), femx-rt/, bench/, Bindings/, scripts/ and
+engine/ (except engine/src/join/), bench/, Bindings/, scripts/ and
 validation/.
 
 It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
@@ -30,7 +30,7 @@ extent the law allows.
 
 FIELDCRAFT
 crates/ is a copy of crates from FieldCraft, some with changes, and
-femx/src/join/ is adapted from it:
+engine/src/join/ is adapted from it:
 
     FieldCraft, https://github.com/tangency-labs/fieldcraft
     Copyright (c) 2026 FieldCraft contributors.

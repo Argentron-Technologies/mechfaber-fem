@@ -1,9 +1,9 @@
-// mechfaber-femx: MechFaber's finite element engine
+// mechfaber-fem: MechFaber's finite element engine
 // Copyright (c) 2026-27 Argentron Technologies Private Limited,
 // to the extent copyright applies.
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// This file is part of mechfaber-femx, which is free software: you can redistribute it
+// This file is part of mechfaber-fem, which is free software: you can redistribute it
 // and/or modify it under the terms of the GNU Affero General Public License, version 3
 // only, as published by the Free Software Foundation. It is distributed WITHOUT ANY
 // WARRANTY; see the file LICENSE for more details.
@@ -11,8 +11,8 @@
 // Alternatively, this file may be used under the terms of a written commercial licence
 // agreement with Argentron Technologies Private Limited. See the file NOTICE.
 
-//! fc-bench: run fieldcraft's tet mesher + linear static solver on the same problem a
-//! mechfaber-fem job poses, and report comparable numbers.
+//! fc-bench: run fieldcraft's tet mesher + linear static solver on the same problem
+//! the earlier solver's job poses, and report comparable numbers.
 //!
 //!   fc-bench <case.json> <result.json>
 //!
@@ -23,7 +23,7 @@
 //!     "loads":    [ region + "force_n":[fx,fy,fz] ],
 //!     "probes":   [ {"name":"tip","at":[x,y,z]} ] }
 //!
-//! Posed as mechfaber-fem poses it: supports clamp every boundary node (corners and mid-edges)
+//! Posed as the earlier solver poses it: supports clamp every boundary node (corners and mid-edges)
 //! inside the region; a load is its total force spread over the boundary faces inside the region
 //! by consistent area weights (a uniform traction); quadratic tetrahedra; elements in each patch
 //! at most a third of its size (0.25 mm at least) when local_refine is set.
@@ -307,7 +307,7 @@ fn run(case: &Case) -> Result<Value, String> {
         }
     }
     // von Mises: the nodal average; the body's peak leaves out a band round each patch, as
-    // mechfaber-fem's does (half the patch size, 1..3 mm, at least one element)
+    // the earlier solver's does (half the patch size, 1..3 mm, at least one element)
     let regions: Vec<&Region> = case.supports.iter().chain(&case.loads).collect();
     let (mut vraw, mut vbody) = (0.0f64, 0.0f64);
     let (mut vraw_at, mut vbody_at) = ([0.0; 3], [0.0; 3]);

@@ -1,4 +1,4 @@
-# mechfaber-femx
+# mechfaber-fem
 
 MechFaber's finite element engine: stress, displacement, natural frequencies, buckling and heat of solid parts and of
 parts joined together. Written in Rust, with a .NET client.
@@ -15,8 +15,8 @@ It is for parts at rest under given loads.
 ## Use
 
 ```sh
-mechfaber-femx <job.json> <result.json>     # one job
-mechfaber-femx serve [--threads N]          # a worker: a job per line on stdin, its answer per line on stdout
+mechfaber-fem <job.json> <result.json>     # one job
+mechfaber-fem serve [--threads N]          # a worker: a job per line on stdin, its answer per line on stdout
 ```
 
 A job names its solids, the element size, the material, what holds the part and what loads it:
@@ -41,17 +41,17 @@ Every result says what the engine was given and what it did with it. A surface i
 `"allow_repair": false` refuses it instead.
 
 The surface file (`mechfaber-fea-surface`) holds a solid's triangles, the face each belongs to and that face's exact
-shape: `femx/src/surface.rs` describes it, and `validation/geom.py` writes some. The worker's lines are described in
-`femx/src/serve.rs`. From .NET, use [Femx.NET](Bindings/DotNet/Femx/README.md).
+shape: `engine/src/surface.rs` describes it, and `validation/geom.py` writes some. The worker's lines are described in
+`engine/src/serve.rs`. From .NET, use [MechFaber.Fem](Bindings/DotNet/Fem/README.md).
 
 ## Build and test
 
 Rust through `rustup` (`rust-toolchain.toml` picks the version); the .NET SDK for the client.
 
 ```sh
-cargo build --release -p mechfaber-femx
-cargo test --release -p mechfaber-femx
-dotnet test Bindings/DotNet/Femx/Femx.slnx -c Release
+cargo build --release -p mechfaber-fem
+cargo test --release -p mechfaber-fem
+dotnet test Bindings/DotNet/Fem/MechFaber.Fem.slnx -c Release
 ```
 
 [scripts/README.md](scripts/README.md) has the scripts that build for Windows, Mac and Linux and make the package.
@@ -73,19 +73,19 @@ Results are only as good as the loads, supports and materials a job gives. Check
 
 | Folder | What it is |
 |---|---|
-| `femx/` | the engine: a library (`mechfaber_femx`) and the program on it |
+| `engine/` | the engine: a library (`mechfaber_fem`) and the program on it |
 | `crates/` | FieldCraft's mesher, solver and their model crates |
-| `Bindings/DotNet/Femx/` | Femx.NET, the .NET client, and its tests |
+| `Bindings/DotNet/Fem/` | MechFaber.Fem, the .NET client, and its tests |
 | `bench/` | FieldCraft's solver on the same job, for comparison |
 | `validation/`, `scripts/` | the benchmarks; the build scripts |
 
-A program with more to solve can be built on the library: give `mechfaber_femx::Engine` your own ops beside its own.
+A program with more to solve can be built on the library: give `mechfaber_fem::Engine` your own ops beside its own.
 
 ## Licence
 
-mechfaber-femx is licensed under the [GNU Affero General Public License, version 3 only](LICENSE), or under a written
+mechfaber-fem is licensed under the [GNU Affero General Public License, version 3 only](LICENSE), or under a written
 commercial agreement with Argentron Technologies Private Limited. See [NOTICE](NOTICE).
 
-The mesher and solver crates in `crates/`, and `femx/src/join/`, come from
+The mesher and solver crates in `crates/`, and `engine/src/join/`, come from
 [FieldCraft](https://github.com/tangency-labs/fieldcraft), Copyright (c) 2026 FieldCraft contributors, and stay under
 the MIT License or the Apache License, Version 2.0. [ATTRIBUTION.md](ATTRIBUTION.md) lists the files and the changes.
