@@ -10,7 +10,7 @@
 
   <PropertyGroup>
     <PackageId>Femx.NET</PackageId>
-    <Version>0.27.0</Version>
+    <VersionPrefix>0.27.0</VersionPrefix>
     <Authors>Argentron Technologies</Authors>
     <Description>
       .NET client for mechfaber-femx, MechFaber's finite element engine: a process client for the engine's
