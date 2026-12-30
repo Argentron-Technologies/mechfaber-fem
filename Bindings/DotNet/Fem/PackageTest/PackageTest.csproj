@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Uses the packed package as a customer does: from a feed, with no reference to this repository's projects.
+         dotnet run -p:PackageVersion=1.2.3 -p:PackageFeed=/folder/with/the/nupkg
+       It is not in the solution, because it needs a package first. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RestoreSources>$(PackageFeed)</RestoreSources>
+    <!-- never a package of the same version left in the machine's cache -->
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)obj/packages</RestorePackagesPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MechFaber.Fem" Version="[$(PackageVersion)]" />
+    <!-- the tests' steel bar, whose answers are in every textbook -->
+    <Compile Include="../MechFaber.Fem.Tests/Bar.cs" Link="Bar.cs" />
+  </ItemGroup>
+
+</Project>

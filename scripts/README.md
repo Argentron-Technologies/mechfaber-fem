@@ -44,6 +44,16 @@ The tests take most of the time.
 
 It stops at the first thing that fails and makes no package then. An existing package is never overwritten.
 
+## A release from GitHub
+
+1. Raise the version, as below, and push.
+2. Push a tag of that version: `git tag v0.28.0 && git push origin v0.28.0`. `release.yml` builds and tests the engine on
+   Windows, Mac and Linux, packs it, tries the package on all three, and leaves it on a draft release.
+3. Look at the draft and publish it. `publish.yml` then sends the package to GitHub Packages, and to nuget.org once the
+   repository is public.
+
+"Run workflow" on Release does step 2 without a release, as a trial.
+
 ## Before a new version
 
 Change the version in all of these; the build stops if `Cargo.lock` does not agree:

@@ -86,6 +86,8 @@ def main():
     stress, hand = result["probes"]["inside"]["stress_mpa"]["yy"], theory()
     print(f"stress inside the bend: {stress:.1f} MPa, curved-beam theory {hand:.1f} MPa ({100 * (stress / hand - 1):+.1f}%)")
     print(f"the arm's end moves {result['max_displacement_mm']:.3f} mm; {result['elements']} elements")
+    if abs(stress / hand - 1) > 0.05:
+        sys.exit("more than 5% from theory")
 
 
 if __name__ == "__main__":

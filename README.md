@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Argentron-Technologies/mechfaber-fem/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Argentron-Technologies/mechfaber-fem/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="Licence: AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-c24a0b?style=flat-square"></a>
   <img alt="Engine in Rust" src="https://img.shields.io/badge/engine-Rust-1a1c1f?style=flat-square">
   <img alt=".NET 11 client" src="https://img.shields.io/badge/client-.NET_11-1a1c1f?style=flat-square">

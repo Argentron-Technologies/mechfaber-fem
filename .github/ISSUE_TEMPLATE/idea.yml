@@ -1,0 +1,15 @@
+name: An idea
+description: Something the engine should do
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What are you trying to make, and what stops you?
+      description: A real part or machine as an example helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What would the job look like?
+      description: The job you wish worked, if you have it in mind.
+      render: json

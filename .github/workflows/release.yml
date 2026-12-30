@@ -1,0 +1,129 @@
+# A tag v1.2.3 builds and tests the engine on each platform, packs MechFaber.Fem for all of them, installs that package on
+# each platform as a customer would, and leaves it on a DRAFT release. A person looks at it and publishes it, and only then
+# does publish.yml send it to GitHub Packages and NuGet.
+# "Run workflow" does the same without a release: the package is on the run's page.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Engine (${{ matrix.rid }})
+    strategy:
+      matrix:
+        include:
+          # the oldest Linux on offer: a program built on it runs on newer ones, and not the other way round
+          - { os: ubuntu-22.04, rid: linux-x64, script: bash scripts/build.sh }
+          - { os: windows-2025, rid: win-x64, script: pwsh scripts/build.ps1 }
+          - { os: macos-15, rid: osx-arm64, script: bash scripts/build.sh }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Build and test what ships
+        run: ${{ matrix.script }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-${{ matrix.rid }}
+          path: dist/native/${{ matrix.rid }}/
+          if-no-files-found: error
+          retention-days: 1
+
+  pack:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: native-*
+          path: incoming
+      - name: Put each program where the package takes it from
+        run: |
+          for rid in linux-x64 win-x64 osx-arm64; do
+            mkdir -p "dist/native/$rid"
+            mv "incoming/native-$rid/"* "dist/native/$rid/"
+          done
+          chmod +x dist/native/linux-x64/mechfaber-fem dist/native/osx-arm64/mechfaber-fem
+      - name: The tag, the package and the engine say one version
+        id: version
+        run: |
+          version=$(dotnet msbuild Bindings/DotNet/Fem/MechFaber.Fem -getProperty:Version)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          engine=$(dist/native/linux-x64/mechfaber-fem --version)
+          if [ "$engine" != "mechfaber-fem $version" ]; then
+            echo "::error::The engine says '$engine' and the package is $version"
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME and the package is $version"
+            exit 1
+          fi
+      - name: The licences of the libraries in it
+        run: |
+          cargo fetch --locked
+          python3 scripts/licenses.py dist/THIRD-PARTY-LICENSES.txt
+      - name: Pack
+        run: dotnet pack Bindings/DotNet/Fem/MechFaber.Fem -c Release -o out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: out/*.nupkg
+          if-no-files-found: error
+          retention-days: 7
+
+  install:
+    name: Install and use (${{ matrix.os }})
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: feed
+      - name: Solve a bar with the package
+        run: dotnet run --project Bindings/DotNet/Fem/PackageTest -c Release "-p:PackageVersion=${{ needs.pack.outputs.version }}" "-p:PackageFeed=${{ github.workspace }}/feed"
+
+  draft:
+    name: Draft release
+    needs: install
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: out
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/*.nupkg --draft --generate-notes --verify-tag -R "$GITHUB_REPOSITORY"

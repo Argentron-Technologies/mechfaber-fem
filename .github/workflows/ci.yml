@@ -1,0 +1,72 @@
+# Builds the engine, runs every test, and holds its answers against theory. Pull requests from forks run here too: this
+# workflow has no secrets.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # While the repository is private its minutes are counted (macOS tenfold), so a push tests Linux alone.
+        # "Run workflow" tests all three, and so does every push once the repository is public.
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' || !github.event.repository.private) && '["ubuntu-24.04", "windows-2025", "macos-15"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: true
+      - name: Build the engine
+        run: cargo build --locked --release -p mechfaber-fem
+      - name: Rust tests
+        run: cargo test --locked --release -p mechfaber-fem -- --test-threads=4
+      - name: .NET tests
+        run: dotnet test Bindings/DotNet/Fem/MechFaber.Fem.slnx -c Release
+      - name: The README's example
+        run: python examples/clamp.py
+      - name: Published and closed-form cases
+        run: |
+          python -I validation/run.py
+          sed -n '/^| Case/,/^$/p' validation/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+  # On Linux alone: two of these tests fail on Windows, in FieldCraft 2c3064e7 itself as well as here. The engine uses
+  # neither thing they test: a quadrilateral mesh of a flange, and the last digits of graded edge spacing.
+  crates:
+    name: FieldCraft's mesher and solver, with our changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_PROFILE_RELEASE_LTO: "off" # dozens of small test programs: linking them is the slow part
+      CARGO_PROFILE_RELEASE_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-on-failure: true
+      - name: Rust tests
+        run: cargo test --locked --release --workspace --exclude mechfaber-fem -- --test-threads=4

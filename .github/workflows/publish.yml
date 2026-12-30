@@ -1,0 +1,77 @@
+# Sends a release's packages to GitHub Packages and to nuget.org when a person publishes the draft that release.yml made.
+# It uses the very files that were tested and are on the release, and builds nothing.
+#
+# GitHub Packages works while the repository is private, and then only its members see the package. nuget.org waits until
+# the repository is public: the package is AGPL and points here for its source, and a version there can be hidden but
+# never replaced or deleted. For a release published before that, use "Run workflow" with its tag later on.
+#
+# There is no stored key. nuget.org trusts this workflow by name (Trusted Publishing) and gives it a key for an hour. The
+# repository variable NUGET_USER is the nuget.org user name.
+name: Publish packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag of a published release, such as v0.28.0
+        required: true
+
+permissions: {}
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  github:
+    name: GitHub Packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+      - name: Take the packages from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft -R "$GITHUB_REPOSITORY")" = false || { echo "::error::$TAG is still a draft"; exit 1; }
+          gh release download "$TAG" --pattern '*.nupkg' --dir out -R "$GITHUB_REPOSITORY"
+      - name: Push
+        env:
+          KEY: ${{ github.token }}
+        run: dotnet nuget push 'out/*.nupkg' --api-key "$KEY" --source "https://nuget.pkg.github.com/$GITHUB_REPOSITORY_OWNER/index.json" --skip-duplicate --timeout 1200
+
+  nuget:
+    name: nuget.org
+    needs: github
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Is there a user name?
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: test -n "$NUGET_USER" || { echo "::error::Set the repository variable NUGET_USER to the nuget.org user name."; exit 1; }
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+      - name: Take the packages from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --pattern '*.nupkg' --dir out -R "$GITHUB_REPOSITORY"
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Push
+        env:
+          KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push 'out/*.nupkg' --api-key "$KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate --timeout 1200

@@ -1,0 +1,29 @@
+name: Something is wrong
+description: A crash, a wrong result, or a job that is refused and should be solved
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the full error text, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The job that shows it
+      description: The job file, and if you may share the part, its surface file too. Issues are public.
+      render: json
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Package and version
+      placeholder: MechFaber.Fem 0.28.0
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Platform
+      options: [Windows x64, Linux x64, macOS on Apple silicon]
+    validations:
+      required: true
