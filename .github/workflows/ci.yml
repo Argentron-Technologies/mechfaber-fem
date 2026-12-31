@@ -37,6 +37,7 @@ jobs:
       - uses: ./.github/actions/setup
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
+          workspaces: ". -> artifacts/cargo"
           cache-on-failure: true
       - name: Build the engine
         run: cargo build --locked --release -p mechfaber-fem
@@ -67,6 +68,7 @@ jobs:
       - uses: ./.github/actions/setup
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
+          workspaces: ". -> artifacts/cargo"
           cache-on-failure: true
       - name: Rust tests
         run: cargo test --locked --release --workspace --exclude mechfaber-fem -- --test-threads=4

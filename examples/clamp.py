@@ -13,7 +13,7 @@
 
 """A steel C-clamp frame pulled open by 2 kN, against curved-beam theory.
 
-    python examples/clamp.py [--exe target/release/mechfaber-fem] [--out a folder]
+    python examples/clamp.py [--exe artifacts/cargo/release/mechfaber-fem] [--out a folder]
 """
 
 import argparse
@@ -76,7 +76,7 @@ def solve(exe, folder, **more):
 def main():
     program = "mechfaber-fem.exe" if os.name == "nt" else "mechfaber-fem"
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--exe", default=os.path.join(ROOT, "target", "release", program))
+    ap.add_argument("--exe", default=os.path.join(ROOT, "artifacts", "cargo", "release", program))
     ap.add_argument("--out", help="keep the job, the surface and the result in this folder")
     args = ap.parse_args()
     with tempfile.TemporaryDirectory() as scratch:

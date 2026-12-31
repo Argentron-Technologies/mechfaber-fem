@@ -13,7 +13,7 @@
 
 """Validation benchmarks: the engine against published and closed-form targets, at three mesh sizes each.
 
-    python -I validation/run.py [--exe target/release/mechfaber-fem] [--only NAME] [--out validation/out]
+    python -I validation/run.py [--exe artifacts/cargo/release/mechfaber-fem] [--only NAME] [--out validation/out]
 
 Writes results.json and REPORT.md beside the working files. Exit code 1 when a case misses its
 acceptance threshold at its finest mesh. Units: mm, N, MPa.
@@ -174,7 +174,7 @@ CASES = {"le1": le1, "le10": le10, "hole": hole, "notch": notch, "lame": lame, "
 
 def main(cases=CASES, here=HERE, program="mechfaber-fem", names="validation/run.py"):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exe", default=os.path.join(os.path.dirname(here), "target", "release", program + (".exe" if os.name == "nt" else "")))
+    ap.add_argument("--exe", default=os.path.join(os.path.dirname(here), "artifacts", "cargo", "release", program + (".exe" if os.name == "nt" else "")))
     ap.add_argument("--only")
     ap.add_argument("--out", default=os.path.join(here, "out"))
     args = ap.parse_args()

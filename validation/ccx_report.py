@@ -88,7 +88,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "out", "ccx"))
     ap.add_argument("--report", default=os.path.join(HERE, "CCX.md"))
-    ap.add_argument("--exe", default=os.path.join(os.path.dirname(HERE), "target", "release", "mechfaber-fem" + (".exe" if os.name == "nt" else "")))
+    ap.add_argument("--exe", default=os.path.join(os.path.dirname(HERE), "artifacts", "cargo", "release", "mechfaber-fem" + (".exe" if os.name == "nt" else "")))
     args = ap.parse_args()
     version = subprocess.run([args.exe, "--version"], capture_output=True, text=True).stdout.strip()
     names = {}

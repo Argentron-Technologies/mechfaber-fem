@@ -1,0 +1,3 @@
+# What a build makes is in one folder, artifacts: cargo's here, .NET's in artifacts/dotnet.
+[build]
+target-dir = "artifacts/cargo"

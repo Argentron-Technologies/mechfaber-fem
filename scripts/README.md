@@ -77,5 +77,5 @@ Change the version in all of these; the build stops if `Cargo.lock` does not agr
 | `ssh.exe ended with non-zero exit code: 255` | the Mac is off or asleep, or its ssh name is wrong: try `ssh mac` |
 | `the Mac build failed` | read `dist/mac.log` and `dist/mac.err.log` |
 | `Cargo.lock needs to be updated but --locked was passed` | run `cargo build` once and commit `Cargo.lock` |
-| a file cannot be written in `target/release` | a program is still running mechfaber-fem from there: close it |
+| a file cannot be written in `artifacts/cargo/release` | a program is still running mechfaber-fem from there: close it |
 | the Mac or Linux builds a source file that was deleted here | delete it in `~/mechfaber-fem-build/FEM` there: only new and changed files are sent |

@@ -8,6 +8,9 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Deterministic>true</Deterministic>
+    <!-- What a build makes is in one folder, artifacts at the repository's root. -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)../../../artifacts/dotnet</ArtifactsPath>
   </PropertyGroup>
 
   <!-- The prebuilt engine (cargo build -release at the repository's root). Nothing here builds Rust.
@@ -22,7 +25,7 @@
     <FemProgramFile>mechfaber-fem</FemProgramFile>
   </PropertyGroup>
   <PropertyGroup>
-    <FemNativeDir Condition="'$(FemNativeDir)' == ''">$(MSBuildThisFileDirectory)../../../target/release/</FemNativeDir>
+    <FemNativeDir Condition="'$(FemNativeDir)' == ''">$(MSBuildThisFileDirectory)../../../artifacts/cargo/release/</FemNativeDir>
     <!-- The release builds of every platform, which the package carries: dist/native/<rid>/ at the repository's root. -->
     <FemDistNative>$(MSBuildThisFileDirectory)../../../dist/native/</FemDistNative>
   </PropertyGroup>

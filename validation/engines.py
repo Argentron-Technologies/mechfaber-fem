@@ -59,7 +59,7 @@ def run(exe, job, out, tag, timeout):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exe", default=os.path.join(os.path.dirname(HERE), "target", "release", "mechfaber-fem" + (".exe" if os.name == "nt" else "")))
+    ap.add_argument("--exe", default=os.path.join(os.path.dirname(HERE), "artifacts", "cargo", "release", "mechfaber-fem" + (".exe" if os.name == "nt" else "")))
     ap.add_argument("--jobs", nargs="+", default=[os.path.join(HERE, "out", "parts", "*_[012].job.json")])
     ap.add_argument("--out", default=os.path.join(HERE, "out", "engines"))
     ap.add_argument("--report", default=os.path.join(HERE, "ENGINES.md"))

@@ -169,6 +169,8 @@ cargo test --release -p mechfaber-fem
 dotnet test Bindings/DotNet/Fem/MechFaber.Fem.slnx -c Release
 ```
 
+Builds go into the `artifacts` folder. To delete them: `git clean -xdf artifacts`.
+
 [scripts/README.md](scripts/README.md) shows how to build for Windows, Mac and Linux and make the package.
 
 ## Support the project

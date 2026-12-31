@@ -25,7 +25,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 
 $root = Split-Path $PSScriptRoot
-$built = Join-Path $root 'target/release'
+$built = Join-Path $root 'artifacts/cargo/release'
 $out = Join-Path $root 'dist/native/win-x64'
 $solution = Join-Path $root 'Bindings/DotNet/Fem/MechFaber.Fem.slnx'
 

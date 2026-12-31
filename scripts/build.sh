@@ -61,7 +61,7 @@ if [ $test = 1 ]; then
 fi
 
 mkdir -p "$out"
-cp target/release/mechfaber-fem "$out/"
+cp artifacts/cargo/release/mechfaber-fem "$out/"
 # (a Mac's binaries are left whole: stripping one breaks its signature)
 if [ $rid = linux-x64 ]; then strip "$out/mechfaber-fem"; fi
-echo "== done: $(target/release/mechfaber-fem --version) in $out"
+echo "== done: $(artifacts/cargo/release/mechfaber-fem --version) in $out"
