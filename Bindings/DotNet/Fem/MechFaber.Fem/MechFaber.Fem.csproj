@@ -12,11 +12,12 @@
     <PackageId>MechFaber.Fem</PackageId>
     <VersionPrefix>0.28.0</VersionPrefix>
     <Authors>Argentron Technologies</Authors>
-    <Description>
-      .NET client for mechfaber-fem, MechFaber's finite element engine: a process client for the engine's
-      worker (static, modal and thermal solves over JSON lines).
-    </Description>
-    <PackageTags>fem;fea;finite-element;stress;fatigue;mechfaber</PackageTags>
+    <Description>Finite element analysis for .NET: stress, displacement, natural frequencies, buckling and heat of solid parts, with a mesh that refines itself where the stress is highest. The engine is in the package and runs in a process of its own. Part of the MechFaber Community project.</Description>
+    <PackageTags>fem;fea;finite-element;stress;modal;buckling;thermal;fatigue;mechfaber</PackageTags>
+    <PackageProjectUrl>https://mechfaber.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Argentron-Technologies/mechfaber-fem</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
     <Copyright>Copyright (c) 2026-27 Argentron Technologies Private Limited, to the extent copyright applies.</Copyright>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -24,6 +25,7 @@
 
   <ItemGroup>
     <None Include="../README.md" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="../../../../docs/icon.png" Pack="true" PackagePath="/" Visible="false" />
     <!-- What the engine is made of, and under which licences (FieldCraft's crates are MIT OR Apache-2.0). -->
     <None Include="../../../../ATTRIBUTION.md" Pack="true" PackagePath="licenses/" Visible="false" />
     <None Include="../../../../LICENSE" Pack="true" PackagePath="licenses/" Visible="false" />
