@@ -54,7 +54,12 @@ stress inside the bend: 154.9 MPa, curved-beam theory 151.4 MPa (+2.3%)
 the arm's end moves 0.430 mm; 11485 elements
 ```
 
-The same job from .NET, run in the folder the example wrote:
+The same job from .NET, run in the folder the example wrote. The engine is in the package, for Windows x64, Linux x64 and
+macOS on Apple silicon:
+
+```sh
+dotnet add package MechFaber.Fem
+```
 
 ```csharp
 using MechFaber.Fem;
@@ -161,7 +166,7 @@ The surface file is described in [`engine/src/surface.rs`](engine/src/surface.rs
 
 ## Build from source
 
-The package is not on NuGet yet. You need Rust through `rustup`, and the .NET 11 SDK for the client.
+You need Rust through `rustup`, and the .NET 11 SDK for the client.
 
 ```sh
 cargo build --release -p mechfaber-fem
