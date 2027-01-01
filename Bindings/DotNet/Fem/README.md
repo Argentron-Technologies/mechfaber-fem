@@ -1,3 +1,5 @@
+![MechFaber](https://raw.githubusercontent.com/Argentron-Technologies/MechFaber.CadKernel/main/docs/icon-96.png)
+
 # MechFaber.Fem
 
 .NET client for `mechfaber-fem`, MechFaber's finite element engine. It runs the engine in a process of its own, so a
